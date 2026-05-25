@@ -1,0 +1,15 @@
+*** Settings ***
+Library    SeleniumLibrary
+Resource   ../resources/keywords.robot
+
+*** Variables ***
+${USERNAME}    testuser
+${PASSWORD}    test123
+
+*** Test Cases ***
+Valid Login Test
+    Open Login Page
+    Enter Credentials    ${USERNAME}    ${PASSWORD}
+    Click Login Button
+    Verify Successful Login
+    Close Browser Session

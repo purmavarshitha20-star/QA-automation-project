@@ -1,0 +1,22 @@
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Keywords ***
+Open Login Page
+    Open Browser    https://example.com/login    chrome
+    Maximize Browser Window
+
+Enter Credentials
+    [Arguments]    ${username}    ${password}
+    Input Text    id=username    ${username}
+    Input Text    id=password    ${password}
+
+Click Login Button
+    Click Button    id=login
+
+Verify Successful Login
+    Page Should Contain    Dashboard
+
+Close Browser Session
+    Close Browser
+``
